@@ -17,10 +17,10 @@ public final class OrderItem {
     }
 
     public OrderItem(Product product, int quantity){
-        this.product = Objects.requireNonNull(product, "Produto obrigatório para criar a ordem.");
         if(quantity <= 0){
             throw new IllegalArgumentException("Quantidade inválida, deve ser positiva para criar a ordem.");
         }
+        this.product = Objects.requireNonNull(product, "Produto obrigatório para criar a ordem.");
         this.quantity = quantity;
     }
 
