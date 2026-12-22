@@ -6,10 +6,15 @@ import java.util.List;
 
 public class Order{
 
+    private final long id;
     private final List<OrderItem> items = new ArrayList<>();
+    private OrderStatus status = OrderStatus.PENDING;
 
-    public void addItem(OrderItem item){
-        items.add(item);
+    public Order(long id){
+        if(id <= 0){
+            throw new IllegalArgumentException("Invalid id");
+        }
+        this.id = id;
     }
 
     public BigDecimal total(){
@@ -18,5 +23,29 @@ public class Order{
             total = total.add(item.subtotal());
         }
         return total;
+    }
+
+    public void enshurePending(){
+        if(this.status != OrderStatus.PENDING){
+            throw new IllegalStateException("Invalid status to add item");
+        }
+    }
+
+    public void cancel(){
+        enshurePending();
+        this.status = OrderStatus.CANCELLED;
+    }
+
+    public void markAsPaid(){
+        if(this.items.isEmpty()){
+            throw new IllegalStateException("Empty order cannot by paid.");
+        }
+        enshurePending();
+        this.status = OrderStatus.PAID;
+    }
+
+    public void addItem(OrderItem item){
+        enshurePending();
+        items.add(item);
     }
 }
