@@ -21,7 +21,7 @@ public final class Product{
 
     public Product(Long id, String name, BigDecimal price){
         if(id <= 0 || name == null || name.isBlank() || price == null || price.signum() <= 0){
-            throw new RuntimeException("Erro ao criar produto.");
+            throw new IllegalArgumentException("Parametros inválidos para criar o produto.");
         }
         this.id = id;
         this.name = name;
