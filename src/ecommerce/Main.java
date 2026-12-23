@@ -9,7 +9,7 @@ public class Main{
         Product teclado = new Product(1l, "Teclado", BigDecimal.valueOf(250));
 
 
-        Order order = new Order();
+        Order order = new Order(1);
         order.addItem(new OrderItem(mouse, 2));
         order.addItem(new OrderItem(teclado, 1));
         System.out.println("Valor total do pedido: R$" + order.total());
