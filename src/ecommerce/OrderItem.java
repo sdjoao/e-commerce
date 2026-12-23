@@ -5,10 +5,15 @@ import java.util.Objects;
 
 public final class OrderItem {
 
+    private final long id;
     private final Product product;
     private final int quantity;
 
-    public Product getProduct(){
+    public long getId(){
+        return this.id;
+    }
+
+    public Product getProduct() {
         return this.product;
     }
 
@@ -16,11 +21,15 @@ public final class OrderItem {
         return this.quantity;
     }
 
-    public OrderItem(Product product, int quantity){
-        if(quantity <= 0){
-            throw new IllegalArgumentException("Quantidade inválida, deve ser positiva para criar a ordem.");
+    public OrderItem(long id, Product product, int quantity){
+        if(id <= 0){
+            throw new IllegalArgumentException("Invalid id");
         }
-        this.product = Objects.requireNonNull(product, "Produto obrigatório para criar a ordem.");
+        if(quantity <= 0){
+            throw new IllegalArgumentException("Invalid quantity,  almost be positive");
+        }
+        this.id = id;
+        this.product = Objects.requireNonNull(product, "Cannot find product, invalid state");
         this.quantity = quantity;
     }
 

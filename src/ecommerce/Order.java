@@ -27,7 +27,7 @@ public class Order{
 
     public void enshurePending(){
         if(this.status != OrderStatus.PENDING){
-            throw new IllegalStateException("Invalid status to add item");
+            throw new IllegalStateException("Invalid status to change order");
         }
     }
 
@@ -44,8 +44,24 @@ public class Order{
         this.status = OrderStatus.PAID;
     }
 
+    public void removeItem(long id){
+        enshurePending();
+        if(id <= 0) {
+            throw new IllegalArgumentException("Invalid id");
+        }
+        items.removeIf(item -> item.getId() == id);
+    }
+
     public void addItem(OrderItem item){
         enshurePending();
         items.add(item);
+    }
+
+    public OrderStatus getStatus(){
+        return this.status;
+    }
+
+    public List<OrderItem> getItems(){
+        return this.items;
     }
 }
